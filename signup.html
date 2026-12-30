@@ -1,0 +1,87 @@
+<div class="container mt-5" style="max-width: 420px;">
+  <div class="card shadow">
+
+    <div class="card-header bg-warning text-center fw-bold">Issue Tracking System</div>
+
+    <div class="card-body">
+      <h5 class="text-center mb-3">Signup</h5>
+
+      <!-- reactive form, connected to signupForm in signup.ts -->
+      <form [formGroup]="signupForm" (ngSubmit)="onSignup()">
+
+        <div class="mb-3">
+          <label class="form-label">Name</label>
+          <input type="text" class="form-control" placeholder="Enter name" formControlName="name">
+          @if (signupForm.controls.name.touched && signupForm.controls.name.invalid) {
+            <small class="text-danger">
+              @if (signupForm.controls.name.errors?.['required']) { Name is required }
+              @if (signupForm.controls.name.errors?.['pattern']) { Name should contain only letters }
+            </small>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Email address</label>
+          <input type="email" class="form-control" placeholder="Enter email" formControlName="email">
+          @if (signupForm.controls.email.touched && signupForm.controls.email.invalid) {
+            <small class="text-danger">
+              @if (signupForm.controls.email.errors?.['required']) { Email is required }
+              @if (signupForm.controls.email.errors?.['email']) { Enter a valid email }
+            </small>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Password</label>
+          <input type="password" class="form-control" placeholder="Password" formControlName="password">
+          @if (signupForm.controls.password.touched && signupForm.controls.password.invalid) {
+            <small class="text-danger">
+              @if (signupForm.controls.password.errors?.['required']) { Password is required }
+              @if (signupForm.controls.password.errors?.['minlength']) { Password must be at least 6 characters }
+            </small>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Profile</label>
+          <input type="text" class="form-control" placeholder="Provide profile image url" formControlName="profile">
+          @if (signupForm.controls.profile.touched && signupForm.controls.profile.invalid) {
+            <small class="text-danger">
+              @if (signupForm.controls.profile.errors?.['required']) { Profile image url is required }
+              @if (signupForm.controls.profile.errors?.['pattern']) { Enter a valid image url (ending with .jpg, .png etc.) }
+            </small>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Role</label>
+          <select class="form-select" formControlName="role">
+            <option value="" disabled>Select your role</option>
+            <option value="PROJECT_OWNER">Project Owner</option>
+            <option value="ASSIGNEE">Assignee</option>
+          </select>
+          @if (signupForm.controls.role.touched && signupForm.controls.role.invalid) {
+            <small class="text-danger">Role is required</small>
+          }
+        </div>
+
+        <!-- success message with link to login (as per doc) -->
+        @if (successMessage) {
+          <div class="alert alert-success py-2">
+            {{ successMessage }}. <a routerLink="/login">Click here to login</a>
+          </div>
+        }
+
+        @if (errorMessage) {
+          <div class="alert alert-danger py-2">{{ errorMessage }}</div>
+        }
+
+        <button type="submit" class="btn btn-warning w-100" [disabled]="signupForm.invalid">Signup</button>
+      </form>
+
+      <p class="text-center mt-3 mb-0">
+        Already have an account? <a routerLink="/login">Login</a>
+      </p>
+    </div>
+  </div>
+</div>
