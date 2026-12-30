@@ -1,0 +1,13 @@
+<div class="d-flex">
+  <app-sidebar style="width: 230px;"></app-sidebar>
+
+  <div class="flex-grow-1">
+    <app-header [showSearch]="true" (search)="onSearch($event)"></app-header>
+
+    <div class="p-3">
+      <h5>PROJECT DASHBOARD</h5>
+      <!-- just to test the search for now -->
+      <p>You searched: {{ searchText() }}</p>
+    </div>
+  </div>
+</div>
