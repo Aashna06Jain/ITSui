@@ -1,0 +1,12 @@
+<div class="bg-warning d-flex align-items-center p-2">
+
+  @if (showSearch) {
+    <div class="input-group" style="max-width: 450px;">
+      <input type="text" class="form-control" placeholder="Search issue by summary or description"
+             [(ngModel)]="searchText" (input)="onSearch()">
+      <span class="input-group-text"><i class="bi bi-search"></i></span>
+    </div>
+  }
+
+  <h5 class="mb-0 ms-auto fw-bold">Issue Tracking System</h5>
+</div>
