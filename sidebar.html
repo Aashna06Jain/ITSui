@@ -1,0 +1,37 @@
+<div class="bg-dark text-white text-center p-3 d-flex flex-column min-vh-100">
+
+  <!-- profile -->
+  <img [src]="user?.profile" class="rounded-circle mx-auto mb-2" width="90" height="90" alt="profile">
+  <h6 class="mb-0">{{ user?.name }}</h6>
+  <small class="text-warning">{{ user?.email }}</small>
+
+  <!-- counts -->
+  @if (user?.role === 'PROJECT_OWNER') {
+    <div class="d-flex justify-content-around my-3">
+      <div><h5 class="mb-0">{{ projectCount() }}</h5><small>Projects Created</small></div>
+      <div><h5 class="mb-0">{{ issueCount() }}</h5><small>Issues Created</small></div>
+    </div>
+
+    <!-- links only for project owner -->
+    <div class="text-start">
+      <a routerLink="/owner-dashboard" class="d-block text-warning text-decoration-none mb-2">
+        <i class="bi bi-house-door"></i> Project Dashboard
+      </a>
+      <a routerLink="/create-project" class="d-block text-warning text-decoration-none mb-2">
+        <i class="bi bi-plus-square"></i> Create Project
+      </a>
+      <a routerLink="/create-issue" class="d-block text-warning text-decoration-none mb-2">
+        <i class="bi bi-bug"></i> Create Issue
+      </a>
+    </div>
+  } @else {
+    <div class="my-3">
+      <h5 class="mb-0">{{ issueCount() }}</h5><small>Issues Assigned</small>
+    </div>
+  }
+
+  <!-- logout at the bottom -->
+  <button class="btn btn-outline-warning btn-sm mt-auto" (click)="logout()">
+    <i class="bi bi-box-arrow-right"></i> Logout
+  </button>
+</div>
