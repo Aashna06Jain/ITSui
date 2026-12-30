@@ -1,0 +1,65 @@
+<div class="container mt-5" style="max-width: 420px;">
+  <div class="card shadow">
+
+    <div class="card-header bg-warning text-center fw-bold">Issue Tracking System</div>
+
+    <div class="card-body">
+      <h5 class="text-center mb-3">Login</h5>
+
+      <!-- template driven form -->
+      <form #loginForm="ngForm" (ngSubmit)="onLogin()">
+
+        <!-- email -->
+        <div class="mb-3">
+          <label class="form-label">Email address</label>
+          <input type="email" class="form-control" placeholder="Enter email"
+                 name="email" [(ngModel)]="email" #emailField="ngModel" required email>
+          @if (emailField.touched && emailField.invalid) {
+            <small class="text-danger">
+              @if (emailField.errors?.['required']) { Email is required }
+              @if (emailField.errors?.['email']) { Enter a valid email }
+            </small>
+          }
+        </div>
+
+        <!-- password -->
+        <div class="mb-3">
+          <label class="form-label">Password</label>
+          <input type="password" class="form-control" placeholder="Password"
+                 name="password" [(ngModel)]="password" #passwordField="ngModel" required minlength="6">
+          @if (passwordField.touched && passwordField.invalid) {
+            <small class="text-danger">
+              @if (passwordField.errors?.['required']) { Password is required }
+              @if (passwordField.errors?.['minlength']) { Password must be at least 6 characters }
+            </small>
+          }
+        </div>
+
+        <!-- role -->
+        <div class="mb-3">
+          <label class="form-label">Role</label>
+          <select class="form-select" name="role" [(ngModel)]="role" #roleField="ngModel" required>
+            <option value="" disabled>Select your role</option>
+            <option value="PROJECT_OWNER">Project Owner</option>
+            <option value="ASSIGNEE">Assignee</option>
+          </select>
+          @if (roleField.touched && roleField.invalid) {
+            <small class="text-danger">Role is required</small>
+          }
+        </div>
+
+        <!-- error from server -->
+        @if (errorMessage) {
+          <div class="alert alert-danger py-2">{{ errorMessage }}</div>
+        }
+
+        <!-- disabled until the form is valid -->
+        <button type="submit" class="btn btn-warning w-100" [disabled]="loginForm.invalid">Login</button>
+      </form>
+
+      <p class="text-center mt-3 mb-0">
+        Don't have an account? <a routerLink="/signup">Sign up</a>
+      </p>
+    </div>
+  </div>
+</div>
