@@ -1,0 +1,28 @@
+<div class="d-flex">
+  <app-sidebar style="width: 230px;"></app-sidebar>
+
+  <div class="flex-grow-1">
+    <app-header [showSearch]="true" (search)="onSearch($event)"></app-header>
+
+    <div class="p-3">
+      <div class="row g-3">
+        @for (col of columns; track col.status) {
+          <div class="col-md-3">
+            <div class="bg-light border-top border-4 border-{{ col.color }} p-2 mb-2 fw-bold">
+              {{ col.title }}
+              <span class="badge bg-{{ col.color }}">{{ getIssues(col.status).length }}</span>
+            </div>
+
+            <!-- every card belongs to this assignee, so we pass the logged in user -->
+            @for (issue of getIssues(col.status); track issue.id) {
+              <app-issue-card [issue]="issue" [assignee]="user || undefined"
+                              [routerLink]="['/issue', issue.id]"></app-issue-card>
+            } @empty {
+              <small class="text-muted">No issues</small>
+            }
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</div>
