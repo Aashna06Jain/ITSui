@@ -1,0 +1,76 @@
+<div class="d-flex">
+  <app-sidebar style="width: 230px;"></app-sidebar>
+
+  <div class="flex-grow-1">
+    <app-header></app-header>
+
+    <div class="p-3">
+      <h5 class="fw-bold mb-3">Create Project</h5>
+
+      <form [formGroup]="projectForm" (ngSubmit)="onCreate()">
+        <div class="row g-3">
+
+          <div class="col-md-6">
+            <label class="form-label">Project Name</label>
+            <input type="text" class="form-control" placeholder="Enter project name" formControlName="projectName">
+            @if (projectForm.controls.projectName.touched && projectForm.controls.projectName.invalid) {
+              <small class="text-danger">
+                @if (projectForm.controls.projectName.errors?.['required']) { Project name is required }
+                @if (projectForm.controls.projectName.errors?.['maxlength']) { Max 150 characters allowed }
+                @if (projectForm.controls.projectName.errors?.['pattern']) { Only letters, numbers and - / | . are allowed }
+              </small>
+            }
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Project Owner</label>
+            <select class="form-select" formControlName="projectOwner">
+              <option [ngValue]="null" disabled>Select project owner</option>
+              @for (o of owners(); track o.userId) {
+                <option [ngValue]="o.userId">{{ o.name }}</option>
+              }
+            </select>
+            @if (projectForm.controls.projectOwner.touched && projectForm.controls.projectOwner.invalid) {
+              <small class="text-danger">Project owner is required</small>
+            }
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Project Start Date</label>
+            <input type="date" class="form-control" formControlName="startDate" [min]="today">
+            @if (projectForm.controls.startDate.touched && projectForm.controls.startDate.invalid) {
+              <small class="text-danger">
+                @if (projectForm.controls.startDate.errors?.['required']) { Start date is required }
+                @if (projectForm.controls.startDate.errors?.['pastDate']) { Start date cannot be before today }
+              </small>
+            }
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Project End Date</label>
+            <input type="date" class="form-control" formControlName="endDate"
+                   [min]="projectForm.controls.startDate.value || today">
+            @if (projectForm.controls.endDate.touched && projectForm.controls.endDate.errors?.['required']) {
+              <small class="text-danger">End date is required</small>
+            }
+            @if (projectForm.controls.endDate.touched && projectForm.errors?.['endBeforeStart']) {
+              <small class="text-danger">End date cannot be before start date</small>
+            }
+          </div>
+        </div>
+
+        @if (errorMessage()) {
+          <div class="alert alert-danger py-2 mt-3">{{ errorMessage() }}</div>
+        }
+
+        <div class="text-center mt-4">
+          <!-- disabled if form is invalid or while saving -->
+          <button type="submit" class="btn btn-warning me-2" [disabled]="projectForm.invalid || saving()">
+            {{ saving() ? 'CREATING...' : 'CREATE' }}
+          </button>
+          <button type="button" class="btn btn-outline-warning" (click)="onReset()">RESET</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
