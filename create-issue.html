@@ -1,0 +1,134 @@
+<div class="d-flex">
+  <app-sidebar style="width: 230px;"></app-sidebar>
+
+  <div class="flex-grow-1">
+    <app-header></app-header>
+
+    <div class="p-3">
+      <h5 class="fw-bold mb-3">Create Issue</h5>
+
+      <form [formGroup]="issueForm" (ngSubmit)="onCreate()">
+        <div class="row g-3">
+
+          <div class="col-md-6">
+            <label class="form-label">Summary</label>
+            <input type="text" class="form-control" placeholder="Enter summary" formControlName="summary">
+            @if (issueForm.controls.summary.touched && issueForm.controls.summary.invalid) {
+              <small class="text-danger">
+                @if (issueForm.controls.summary.errors?.['required']) { Summary is required }
+                @if (issueForm.controls.summary.errors?.['maxlength']) { Max 150 characters allowed }
+                @if (issueForm.controls.summary.errors?.['pattern']) { Only letters, numbers and - / | . are allowed }
+              </small>
+            }
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Type</label>
+            <select class="form-select" formControlName="type">
+              <option value="" disabled>Select type</option>
+              <option value="BUG">Bug</option>
+              <option value="TASK">Task</option>
+              <option value="STORY">Story</option>
+            </select>
+            @if (issueForm.controls.type.touched && issueForm.controls.type.invalid) {
+              <small class="text-danger">Type is required</small>
+            }
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Project</label>
+            <select class="form-select" formControlName="project">
+              <option [ngValue]="null" disabled>Select project</option>
+              @for (p of projects(); track p.id) {
+                <option [ngValue]="p.id">{{ p.projectName }}</option>
+              }
+            </select>
+            @if (issueForm.controls.project.touched && issueForm.controls.project.invalid) {
+              <small class="text-danger">Project is required</small>
+            }
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Priority</label>
+            <select class="form-select" formControlName="priority">
+              <option value="" disabled>Select priority</option>
+              <option value="LOW">Low</option>
+              <option value="MEDIUM">Medium</option>
+              <option value="HIGH">High</option>
+            </select>
+            @if (issueForm.controls.priority.touched && issueForm.controls.priority.invalid) {
+              <small class="text-danger">Priority is required</small>
+            }
+          </div>
+
+          <div class="col-12">
+            <label class="form-label">Description</label>
+            <textarea class="form-control" rows="3" placeholder="Enter description" formControlName="description"></textarea>
+            @if (issueForm.controls.description.errors?.['maxlength']) {
+              <small class="text-danger">Max 500 characters allowed</small>
+            }
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Assignee</label>
+            <select class="form-select" formControlName="assignee">
+              <option [ngValue]="null" disabled>Select assignee</option>
+              @for (a of assignees(); track a.userId) {
+                <option [ngValue]="a.userId">{{ a.name }}</option>
+              }
+            </select>
+            @if (issueForm.controls.assignee.touched && issueForm.controls.assignee.invalid) {
+              <small class="text-danger">Assignee is required</small>
+            }
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Tags</label>
+            <input type="text" class="form-control" placeholder="Enter tags" formControlName="tags">
+            @if (issueForm.controls.tags.errors?.['maxlength']) {
+              <small class="text-danger">Max 100 characters allowed</small>
+            }
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Sprint</label>
+            <input type="text" class="form-control" placeholder="Enter sprint" formControlName="sprint">
+            @if (issueForm.controls.sprint.touched && issueForm.controls.sprint.invalid) {
+              <small class="text-danger">Sprint must be a number like 1, 2, 3</small>
+            }
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Story Point</label>
+            <input type="number" class="form-control" placeholder="Enter story points" formControlName="storyPoint">
+            @if (issueForm.controls.storyPoint.touched && issueForm.controls.storyPoint.invalid) {
+              <small class="text-danger">Story point must be a prime number (2, 3, 5, 7...)</small>
+            }
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Status</label>
+            <select class="form-select" formControlName="status">
+              <option value="">Select status</option>
+              <option value="TO_DO">To Do</option>
+              <option value="DEVELOPMENT">Development</option>
+              <option value="TESTING">Testing</option>
+              <option value="COMPLETED">Completed</option>
+            </select>
+          </div>
+        </div>
+
+        @if (errorMessage()) {
+          <div class="alert alert-danger py-2 mt-3">{{ errorMessage() }}</div>
+        }
+
+        <div class="text-center mt-4">
+          <button type="submit" class="btn btn-warning me-2" [disabled]="issueForm.invalid || saving()">
+            {{ saving() ? 'CREATING...' : 'CREATE' }}
+          </button>
+          <button type="button" class="btn btn-outline-warning" (click)="onReset()">RESET</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
