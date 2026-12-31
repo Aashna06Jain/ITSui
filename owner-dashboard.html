@@ -5,9 +5,80 @@
     <app-header [showSearch]="true" (search)="onSearch($event)"></app-header>
 
     <div class="p-3">
-      <h5>PROJECT DASHBOARD</h5>
-      <!-- just to test the search for now -->
-      <p>You searched: {{ searchText() }}</p>
+
+      <!-- no projects yet -->
+      @if (loaded() && projects().length === 0) {
+        <div class="text-center mt-5">
+          <p class="text-danger">No Projects Available !</p>
+          <a routerLink="/create-project" class="btn btn-outline-warning btn-sm">Create Project</a>
+        </div>
+      }
+
+      @if (projects().length > 0) {
+        <h5 class="fw-bold mb-3">PROJECT DASHBOARD</h5>
+
+        <!-- project details and filters -->
+        <div class="row g-3 mb-3">
+          <div class="col-md-6">
+            <label class="form-label">Project Name</label>
+            <select class="form-select" [ngModel]="selectedProjectId" (ngModelChange)="onProjectChange($event)">
+              @for (p of projects(); track p.id) {
+                <option [ngValue]="p.id">{{ p.projectName }}</option>
+              }
+            </select>
+          </div>
+
+          <div class="col-md-6 d-flex align-items-end">
+            <span>Project Owner Name: <strong>{{ owner?.name | uppercase }}</strong></span>
+          </div>
+
+          <div class="col-12">
+            <small>
+              Start Date: {{ selectedProject()?.startDate | date:'dd-MM-yyyy' }} |
+              End Date: {{ selectedProject()?.endDate | date:'dd-MM-yyyy' }}
+            </small>
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Filter by Assignee</label>
+            <select class="form-select" [(ngModel)]="selectedAssignee">
+              <option [ngValue]="0">All</option>
+              @for (u of assignees(); track u.userId) {
+                <option [ngValue]="u.userId">{{ u.name }}</option>
+              }
+            </select>
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Filter by Priority</label>
+            <select class="form-select" [(ngModel)]="selectedPriority">
+              <option value="">All</option>
+              <option value="LOW">Low</option>
+              <option value="MEDIUM">Medium</option>
+              <option value="HIGH">High</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- the 4 status columns -->
+        <div class="row g-3">
+          @for (col of columns; track col.status) {
+            <div class="col-md-3">
+              <div class="bg-light border-top border-4 border-{{ col.color }} p-2 mb-2 fw-bold">
+                {{ col.title }}
+                <span class="badge bg-{{ col.color }}">{{ getIssues(col.status).length }}</span>
+              </div>
+
+              @for (issue of getIssues(col.status); track issue.id) {
+                <app-issue-card [issue]="issue" [assignee]="getUser(issue.assignee)"
+                                [routerLink]="['/issue', issue.id]"></app-issue-card>
+              } @empty {
+                <small class="text-muted">No issues</small>
+              }
+            </div>
+          }
+        </div>
+      }
     </div>
   </div>
 </div>
