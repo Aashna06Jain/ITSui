@@ -1,0 +1,24 @@
+<div class="card mb-2 shadow-sm" style="cursor: pointer;">
+  <div class="card-body p-2">
+
+    <div class="d-flex justify-content-between">
+      <small class="fw-bold">#{{ issue.id }}</small>
+      <small class="text-muted">{{ issue.createdOn | date:'dd-MM-yyyy' }}</small>
+    </div>
+
+    <h6 class="mt-1 mb-1">{{ issue.summary }}</h6>
+    <p class="small text-muted mb-2 text-truncate">{{ issue.description }}</p>
+
+    <div class="d-flex justify-content-between align-items-center">
+      <span class="small">
+        @if (assignee) {
+          <img [src]="assignee.profile" class="rounded-circle me-1" width="24" height="24" alt="">
+          {{ assignee.name }}
+        } @else {
+          Unassigned
+        }
+      </span>
+      <span class="badge bg-{{ priorityColor() }}">{{ issue.priority }}</span>
+    </div>
+  </div>
+</div>
