@@ -1,0 +1,110 @@
+<div class="d-flex">
+  <app-sidebar style="width: 230px;"></app-sidebar>
+
+  <div class="flex-grow-1">
+    <app-header></app-header>
+
+    <div class="p-3">
+      <h5 class="fw-bold mb-3">Edit Issue</h5>
+
+      <form [formGroup]="editForm" (ngSubmit)="onEdit()">
+        <div class="row g-3">
+
+          <div class="col-md-6">
+            <label class="form-label">Summary</label>
+            <input type="text" class="form-control" formControlName="summary">
+            @if (editForm.controls.summary.touched && editForm.controls.summary.invalid) {
+              <small class="text-danger">Summary is required (5 to 100 characters)</small>
+            }
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Type</label>
+            <select class="form-select" formControlName="type">
+              <option value="BUG">Bug</option>
+              <option value="TASK">Task</option>
+              <option value="STORY">Story</option>
+            </select>
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Project</label>
+            <select class="form-select" formControlName="project">
+              @for (p of projects(); track p.id) {
+                <option [ngValue]="p.id">{{ p.projectName }}</option>
+              }
+            </select>
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Priority</label>
+            <select class="form-select" formControlName="priority">
+              <option value="LOW">Low</option>
+              <option value="MEDIUM">Medium</option>
+              <option value="HIGH">High</option>
+            </select>
+          </div>
+
+          <div class="col-12">
+            <label class="form-label">Description</label>
+            <textarea class="form-control" rows="3" formControlName="description"></textarea>
+            @if (editForm.controls.description.touched && editForm.controls.description.invalid) {
+              <small class="text-danger">Description is required (10 to 500 characters)</small>
+            }
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Assignee</label>
+            <select class="form-select" formControlName="assignee">
+              @for (a of assignees(); track a.userId) {
+                <option [ngValue]="a.userId">{{ a.name }}</option>
+              }
+            </select>
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Tags</label>
+            <input type="text" class="form-control" formControlName="tags">
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Sprint</label>
+            <input type="text" class="form-control" formControlName="sprint">
+            @if (editForm.controls.sprint.touched && editForm.controls.sprint.invalid) {
+              <small class="text-danger">Sprint is required and must be a positive number</small>
+            }
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Story Point</label>
+            <input type="number" class="form-control" formControlName="storyPoint">
+            @if (editForm.controls.storyPoint.touched && editForm.controls.storyPoint.invalid) {
+              <small class="text-danger">Story point is required and must be a positive number</small>
+            }
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Status</label>
+            <select class="form-select" formControlName="status">
+              <option value="TO_DO">To Do</option>
+              <option value="DEVELOPMENT">Development</option>
+              <option value="TESTING">Testing</option>
+              <option value="COMPLETED">Completed</option>
+            </select>
+          </div>
+        </div>
+
+        @if (errorMessage()) {
+          <div class="alert alert-danger py-2 mt-3">{{ errorMessage() }}</div>
+        }
+
+        <div class="text-center mt-4">
+          <button type="submit" class="btn btn-warning me-2" [disabled]="editForm.invalid || saving()">
+            {{ saving() ? 'SAVING...' : 'EDIT' }}
+          </button>
+          <button type="button" class="btn btn-outline-warning" (click)="onReset()">RESET</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
