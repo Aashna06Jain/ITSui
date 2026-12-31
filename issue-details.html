@@ -1,0 +1,84 @@
+<div class="d-flex">
+  <app-sidebar style="width: 230px;"></app-sidebar>
+
+  <div class="flex-grow-1">
+    <app-header></app-header>
+
+    @if (issue(); as i) {
+      <div class="p-3">
+
+        <!-- breadcrumb back to the right dashboard -->
+        <small>
+          @if (isOwner()) {
+            <a routerLink="/owner-dashboard" class="text-warning">Project Board</a>
+          } @else {
+            <a routerLink="/assignee-dashboard" class="text-warning">Issue Dashboard</a>
+          }
+          / Issue Details
+        </small>
+
+        <h4 class="text-warning mt-3">{{ i.summary }}</h4>
+        <hr>
+
+        <div class="row">
+          <!-- left side: description and details -->
+          <div class="col-md-8">
+            <p class="mb-1 fw-bold">Description :</p>
+            <p>{{ i.description }}</p>
+            <hr>
+            <p class="fw-bold">Details</p>
+            <div class="row small">
+              <div class="col-6 mb-2">Type: {{ i.type }}</div>
+              <div class="col-6 mb-2">Sprint: {{ i.sprint }}</div>
+              <div class="col-6 mb-2">
+                Tags:
+                @for (tag of tagList(); track tag) {
+                  <span class="badge bg-success me-1">#{{ tag }}</span>
+                }
+              </div>
+              <div class="col-6 mb-2">Priority: {{ i.priority }}</div>
+              <div class="col-6 mb-2">Story Points: {{ i.storyPoint }}</div>
+            </div>
+          </div>
+
+          <!-- right side: owner sees edit button, assignee sees status dropdown -->
+          <div class="col-md-4">
+            @if (isOwner()) {
+              <a [routerLink]="['/edit-issue', i.id]" class="btn btn-dark btn-sm mb-3">Edit Issue</a>
+            } @else {
+              <select class="form-select mb-3" [(ngModel)]="selectedStatus">
+                <option value="TO_DO">TO DO</option>
+                <option value="DEVELOPMENT">DEVELOPMENT</option>
+                <option value="TESTING">TESTING</option>
+                <option value="COMPLETED">COMPLETED</option>
+              </select>
+            }
+
+            <div class="small border rounded p-2">
+              <p class="mb-1"><strong>Status:</strong> {{ i.status }}</p>
+              <p class="mb-1"><strong>Assignee:</strong> {{ assignee()?.name || 'Unassigned' }}</p>
+              <p class="mb-1"><strong>Created On:</strong> {{ i.createdOn | date:'dd-MM-yyyy' }}</p>
+              <p class="mb-0"><strong>Last Updated:</strong> {{ i.lastUpdated | date:'dd-MM-yyyy' }}</p>
+            </div>
+          </div>
+        </div>
+
+        @if (message()) {
+          <div class="alert alert-success py-2 mt-3">{{ message() }}</div>
+        }
+        @if (errorMessage()) {
+          <div class="alert alert-danger py-2 mt-3">{{ errorMessage() }}</div>
+        }
+
+        <!-- save button only for assignee, enabled only after status is changed -->
+        @if (!isOwner()) {
+          <div class="text-center mt-3">
+            <button class="btn btn-warning" [disabled]="selectedStatus === i.status" (click)="saveStatus()">
+              Save Updates
+            </button>
+          </div>
+        }
+      </div>
+    }
+  </div>
+</div>
